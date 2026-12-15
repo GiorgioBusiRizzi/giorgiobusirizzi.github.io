@@ -1,7 +1,7 @@
 /* VOICE   personal and discursive; quiet, gallery-like presentation
    IDEA    a comics page printed in three colours: black ink, white paper and the colour of the captions
    PICTURE the home is a page of panels read in order, 2014 to 2028, opened by a caption; each project has its panel
-   COLOUR  white paper, black ink and two blues from Claudia Cerulo's drawings: mid blue for captions, highlights and the burst, light blue for large boxes
+   COLOUR  white paper, black ink and the two blues of Claudia Cerulo's Nostalgia drawing: the mid blue for captions, boxes and highlights, the light blue under the pointer
    TYPE    Helvetica Neue where installed, TeX Gyre Heros elsewhere; regular weight for display, bold for captions
    LAYOUT  name left and menu right; panels with black frames and white gutters; inside pages: text beside its panel or index */
 
@@ -10,10 +10,8 @@
 @font-face{font-family:"GBR Sans";src:local("Helvetica Neue Bold"),local("HelveticaNeue-Bold"),url("fonts/heros-bold.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
 @font-face{font-family:"GBR Sans";src:local("Helvetica Neue Bold Italic"),local("HelveticaNeue-BoldItalic"),url("fonts/heros-bolditalic.woff2") format("woff2");font-weight:700;font-style:italic;font-display:swap}
 
-/* the two blues of Claudia Cerulo's Nostalgia drawing: --spot (and --deep, --dots) the mid blue, --wash the light blue (see ISTRUZIONI) */
-:root{color-scheme:light dark;--spot:#73a3c7;--wash:#c1d6e6;--deep:#73a3c7;--deep-ink:#000000;--dots:#73a3c7;--paper:light-dark(#ffffff,#000000);--ink:light-dark(#000000,#f0f0f0);--mute:light-dark(#6e6e6e,#a0a0a0);--hair:light-dark(#e4e4e4,#2a2a2a);--line:light-dark(#bdbdbd,#555555);--frame:2.5px solid #000;--gap:clamp(20px,2.4vw,32px);--gut:clamp(10px,1.1vw,14px)}
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
+/* the two blues of Claudia Cerulo's Nostalgia drawing: --spot (and --deep, --dots) the mid blue, for captions, boxes and highlights; --wash the light blue, used for hover (see ISTRUZIONI) */
+:root{color-scheme:light;--spot:#73a3c7;--wash:#c1d6e6;--deep:#73a3c7;--deep-ink:#000000;--dots:#73a3c7;--paper:#ffffff;--ink:#000000;--mute:#6e6e6e;--hair:#e4e4e4;--line:#bdbdbd;--frame:2.5px solid #000;--gap:clamp(20px,2.4vw,32px);--gut:clamp(10px,1.1vw,14px)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 *{box-sizing:border-box;min-width:0}
@@ -24,7 +22,7 @@ h1,h2,h3,h4{font-weight:400;margin:0;text-wrap:balance}
 p{margin:0 0 1em}
 a{color:inherit;text-decoration-line:underline;text-decoration-color:var(--line);text-decoration-thickness:1px;text-underline-offset:4px}
 a:hover{text-decoration-color:currentColor}
-:is(p,li,dd,h3) a:hover{background:var(--spot);color:#000;text-decoration-color:#000;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+:is(p,li,dd,h3) a:hover{background:var(--wash);color:#000;text-decoration-color:#000;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 ::selection{background:var(--spot);color:#000}
 :focus-visible{outline:2px solid var(--ink);outline-offset:4px}
 em,i{font-style:italic}
@@ -47,7 +45,7 @@ b,strong{font-weight:700}
 .brand{text-decoration:none;font-size:18px;letter-spacing:-.01em;padding:10px 0}
 .nav{display:flex;flex-wrap:wrap;gap:0 26px;list-style:none;margin:0;padding:0;font-size:15px}
 .nav a{display:inline-block;padding:10px 0;text-decoration:none}
-.nav a:hover,.nav a[aria-current]{text-decoration:underline;text-decoration-color:currentColor;text-underline-offset:7px}
+.nav a:hover{text-decoration:none;color:#000;background:linear-gradient(var(--wash),var(--wash)) no-repeat 50% 50%/100% 1.45em;padding-inline:6px;margin-inline:-6px}
 .nav a[aria-current]{text-decoration:none;color:#000;background:linear-gradient(var(--spot),var(--spot)) no-repeat 50% 50%/100% 1.45em;padding-inline:6px;margin-inline:-6px}
 .nav .lang a{color:var(--mute)}
 .nav .lang{padding-left:20px;border-left:1px solid var(--hair)}
@@ -56,8 +54,9 @@ b,strong{font-weight:700}
 /* home: a comics page */
 .comic{padding-top:clamp(28px,4vw,52px)}
 .page{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gut);container-type:inline-size}
-.opening{grid-column:1/-1;background:var(--wash);color:#000;border:var(--frame);padding:clamp(20px,3vw,40px) clamp(22px,3.2vw,44px) clamp(18px,2.6vw,34px)}
-.opening .big{font-size:clamp(28px,4.1vw,54px);line-height:1.12;letter-spacing:-.028em;max-width:21em;margin:0}
+.opening{position:relative;container-type:inline-size;grid-column:1/-1;background:var(--spot);color:#000;border:var(--frame);padding:clamp(20px,3vw,40px) clamp(22px,3.2vw,44px) clamp(18px,2.6vw,34px)}
+/* the opening sentence scales with its box (cqi), so on a computer the English one always fits on three lines */
+.opening .big{font-size:clamp(22px,3.8cqi,36px);line-height:1.14;letter-spacing:-.024em;max-width:none;margin:0}
 .opening .sub{margin:clamp(16px,2vw,26px) 0 0;max-width:46em}
 .cell{position:relative;display:block;height:calc((100cqw - 2*var(--gut))/3*.75);border:var(--frame);background:#fff;overflow:hidden;color:#000;text-decoration:none;animation:ink .45s cubic-bezier(.2,.7,.2,1) both}
 .cell:nth-child(3){animation-delay:.06s}.cell:nth-child(4){animation-delay:.12s}.cell:nth-child(5){animation-delay:.18s}.cell:nth-child(6){animation-delay:.24s}
@@ -65,7 +64,7 @@ b,strong{font-weight:700}
 .cell.wide{grid-column:span 2}
 .cell img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .cell .cap{position:absolute;left:10px;top:10px;z-index:1;max-width:calc(100% - 20px)}
-a.cell:hover .cap{background:#fff}
+a.cell:hover .cap{background:var(--wash)}
 a.cell:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .burst{position:absolute;right:12px;top:10px;z-index:1;width:76px;height:76px;display:grid;place-items:center;background:var(--deep);color:var(--deep-ink);font-weight:700;font-size:17px;letter-spacing:-.01em;clip-path:polygon(50% 0,59% 17%,75% 7%,76% 26%,93% 25%,85% 41%,100% 50%,85% 59%,93% 75%,76% 74%,75% 93%,59% 83%,50% 100%,41% 83%,25% 93%,24% 74%,7% 75%,15% 59%,0 50%,15% 41%,7% 25%,24% 26%,25% 7%,41% 17%)}
 @media (max-width:900px){.page{grid-template-columns:repeat(2,minmax(0,1fr))}.cell{height:calc((100cqw - var(--gut))/2*.75)}}
@@ -150,7 +149,7 @@ a.cell:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .wrap > .ptag:first-child{margin-top:clamp(48px,8vw,112px)}
 .ptitle:last-child{margin-bottom:clamp(36px,5vw,64px)}
 .scheda{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--gut);align-items:start;margin-bottom:clamp(40px,6vw,80px)}
-.sheet{margin:0;display:grid;grid-template-columns:minmax(7em,10em) minmax(0,1fr);align-content:start;background:var(--wash);color:#000;border:var(--frame);padding:8px clamp(16px,2vw,24px);font-size:15px;line-height:1.5}
+.sheet{margin:0;display:grid;grid-template-columns:minmax(7em,10em) minmax(0,1fr);align-content:start;background:var(--spot);color:#000;border:var(--frame);padding:8px clamp(16px,2vw,24px);font-size:15px;line-height:1.5}
 .sheet dt,.sheet dd{margin:0;padding:10px 0;border-bottom:1px solid rgb(0 0 0/.16)}
 .sheet dt:last-of-type,.sheet dd:last-of-type{border-bottom:0}
 .sheet dt{color:rgb(0 0 0/.66);padding-right:14px}
@@ -176,10 +175,10 @@ a.cell:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .hang .t{line-height:1.45}
 .hang .m{color:var(--mute);font-size:15px;line-height:1.5;margin-top:3px}
 .hang .note{font-size:15px;line-height:1.5;margin-top:6px}
-.hang li.dup .when{visibility:hidden}
+.hang li.dup .when{opacity:0}
 .tr{color:var(--mute)}
 .prize{display:inline-block;background:var(--spot);color:#000;border:1.5px solid #000;padding:0 7px 1px;font-size:13px;font-weight:700;line-height:1.5;margin-left:6px;white-space:nowrap;vertical-align:1px}
-@media (max-width:600px){.hang>li{grid-template-columns:minmax(0,1fr)}.hang li.dup .when{display:none}}
+@media (max-width:600px){.hang>li{grid-template-columns:minmax(0,1fr)}.hang li.dup .when{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
 .year{font-size:clamp(24px,2.6vw,30px);line-height:1;letter-spacing:-.02em;margin:40px 0 10px}
 .year:first-child{margin-top:4px}
 
@@ -187,12 +186,15 @@ a.cell:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .ctrl{display:grid;gap:6px}
 @media (min-width:901px){.ctrl{position:sticky;top:24px;max-height:calc(100vh - 48px);overflow:auto}}
 .ctrl label{font-size:14px;color:var(--mute)}
-.field{font:inherit;font-size:16px;color:var(--ink);background:transparent;border:0;border-bottom:2px solid var(--ink);padding:10px 0;width:100%;min-height:44px;margin-bottom:14px;border-radius:0}
+/* search fields (Publications, Talks): an underline with a magnifying glass */
+.field{font:inherit;font-size:16px;color:var(--ink);background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='10' cy='10' r='6.5'/%3E%3Cpath d='M15 15l6 6'/%3E%3C/svg%3E") no-repeat 0 50%/20px 20px;border:0;border-bottom:2px solid var(--ink);padding:10px 0 10px 30px;width:100%;min-height:44px;margin-bottom:14px;border-radius:0;-webkit-appearance:none;appearance:none}
+.field::-webkit-search-decoration{-webkit-appearance:none}
 .field::placeholder{color:var(--mute)}
 .field:focus-visible{outline:none;border-bottom-color:var(--spot)}
 .chips{display:flex;flex-direction:column}
 .chip{font:inherit;font-size:15px;color:var(--mute);background:none;border:0;padding:9px 8px;min-height:40px;cursor:pointer;display:flex;justify-content:space-between;gap:12px;text-align:left;border-top:1px solid var(--hair)}
 .chip:hover{color:var(--ink)}
+.chip:not([aria-pressed=true]):hover{background:var(--wash)}
 .chip[aria-pressed=true]{color:#000;background:var(--spot);font-weight:700}
 .chip span{font-weight:400;font-variant-numeric:tabular-nums}
 .count{font-size:14px;color:var(--mute);margin:12px 0 0}
@@ -210,7 +212,8 @@ a.cell:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .yb a span:last-child,.yb button span:last-child{text-align:right;color:var(--mute)}
 .yb i{display:block;height:8px;background:var(--ink);width:calc(var(--v,0)*100%)}
 .yb a:not([href]){color:var(--mute)}
-.yb a[href]:hover i,.yb button:hover i,.yb button[aria-pressed=true] i{background:var(--spot);outline:1.5px solid #000}
+.yb a[href]:hover i,.yb button:hover i{background:var(--wash);outline:1.5px solid #000}
+.yb button[aria-pressed=true] i{background:var(--spot);outline:1.5px solid #000}
 .yb button{width:100%;font-family:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
 .yb button[aria-pressed=true]{font-weight:700}
 .yb button:disabled{cursor:default;color:var(--mute)}
@@ -246,7 +249,7 @@ details>summary:hover{color:var(--ink)}
 .vframe{position:relative;display:block;aspect-ratio:16/9;border:var(--frame);background:#fff;overflow:hidden;color:#000;text-decoration:none}
 .vframe::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,var(--dots) 0 2.1px,transparent 2.4px) 0 0/9px 9px;-webkit-mask-image:radial-gradient(ellipse 85% 95% at 100% 100%,#000 10%,transparent 100%);mask-image:radial-gradient(ellipse 85% 95% at 100% 100%,#000 10%,transparent 100%)}
 .vframe .cap{position:absolute;left:10px;top:10px;z-index:1;max-width:calc(100% - 20px)}
-.vframe:hover .cap{background:#fff}
+.vframe:hover .cap{background:var(--wash)}
 .play{position:absolute;left:50%;top:58%;width:74px;height:74px;transform:translate(-50%,-50%);background:#fff;border:var(--frame);border-radius:50%}
 .play::after{content:"";position:absolute;left:29px;top:21px;border-style:solid;border-width:15px 0 15px 24px;border-color:transparent transparent transparent #000}
 .vid .m{color:var(--mute);font-size:15px;line-height:1.5;margin-top:10px}
@@ -324,3 +327,9 @@ a.mail{white-space:nowrap}
 .ev .when{font-size:14px;color:var(--mute);margin:0 0 6px}
 .ev h3{font-size:20px;line-height:1.25;letter-spacing:-.01em;margin:0 0 8px;max-width:36em}
 .ev p{font-size:15px;line-height:1.5;margin:0 0 6px;max-width:44em}
+/* the opening caption leads to About; like the panel captions, it turns white under the pointer */
+.opening .big a{color:inherit;text-decoration:none}
+.opening .big a::after{content:"";position:absolute;inset:0}
+.opening:hover{background:var(--wash)}
+.opening .big a:focus-visible{outline:none}
+.opening:focus-within{outline:3px solid var(--ink);outline-offset:3px}

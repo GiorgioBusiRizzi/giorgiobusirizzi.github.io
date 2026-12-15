@@ -37,4 +37,16 @@
       d.showModal();
     });
   });
+  // Light or dark: the sun/moon button next to the language. Pages start light; the choice is kept
+  // in this browser (localStorage) and a line in each <head> applies it before the page is drawn.
+  var root = document.documentElement;
+  document.querySelectorAll('button.mode').forEach(function (b) {
+    b.setAttribute('aria-pressed', String(root.dataset.theme === 'dark'));
+    b.addEventListener('click', function () {
+      var dark = root.dataset.theme !== 'dark';
+      if (dark) root.dataset.theme = 'dark'; else delete root.dataset.theme;
+      b.setAttribute('aria-pressed', String(dark));
+      try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (e) {}
+    });
+  });
 })();

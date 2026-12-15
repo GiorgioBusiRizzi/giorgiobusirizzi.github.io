@@ -1,7 +1,7 @@
 /* VOICE   personal and discursive; quiet, gallery-like presentation
    IDEA    a comics page printed in three colours: black ink, white paper and the colour of the captions
    PICTURE the home is a page of panels read in order, 2014 to 2028, opened by a caption; each project has its panel
-   COLOUR  white paper, black ink and the two blues of Claudia Cerulo's Nostalgia drawing: the mid blue for captions, boxes and highlights, the light blue under the pointer
+   COLOUR  white paper, black ink, the mid blue of Claudia Cerulo's Nostalgia drawing for captions, boxes and highlights, and a soft yellow under the pointer
    TYPE    Helvetica Neue where installed, TeX Gyre Heros elsewhere; regular weight for display, bold for captions
    LAYOUT  name left and menu right; panels with black frames and white gutters; inside pages: text beside its panel or index */
 
@@ -10,8 +10,11 @@
 @font-face{font-family:"GBR Sans";src:local("Helvetica Neue Bold"),local("HelveticaNeue-Bold"),url("fonts/heros-bold.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
 @font-face{font-family:"GBR Sans";src:local("Helvetica Neue Bold Italic"),local("HelveticaNeue-BoldItalic"),url("fonts/heros-bolditalic.woff2") format("woff2");font-weight:700;font-style:italic;font-display:swap}
 
-/* the two blues of Claudia Cerulo's Nostalgia drawing: --spot (and --deep, --dots) the mid blue, for captions, boxes and highlights; --wash the light blue, used for hover (see ISTRUZIONI) */
-:root{color-scheme:light;--spot:#73a3c7;--wash:#c1d6e6;--deep:#73a3c7;--deep-ink:#000000;--dots:#73a3c7;--paper:#ffffff;--ink:#000000;--mute:#6e6e6e;--hair:#e4e4e4;--line:#bdbdbd;--frame:2.5px solid #000;--gap:clamp(20px,2.4vw,32px);--gut:clamp(10px,1.1vw,14px)}
+/* --spot (and --deep, --dots): the mid blue of Claudia Cerulo's Nostalgia drawing, for captions, boxes and highlights; --wash: a soft yellow that goes with the blues, used for hover (see ISTRUZIONI) */
+:root{color-scheme:light;--spot:#73a3c7;--wash:#f6df8a;--deep:#73a3c7;--deep-ink:#000000;--dots:#73a3c7;--paper:#ffffff;--ink:#000000;--mute:#6e6e6e;--hair:#e4e4e4;--line:#bdbdbd;--frame:2.5px solid #000;--gap:clamp(20px,2.4vw,32px);--gut:clamp(10px,1.1vw,14px)}
+/* dark theme, chosen with the sun/moon button next to the language (site.js keeps the choice): night paper, light ink; captions, sheets and drawings stay as printed */
+:root[data-theme=dark]{color-scheme:dark;--paper:#111b23;--ink:#edf1f4;--mute:#a3b1bd;--hair:#273440;--line:#566673}
+:root[data-theme=dark] .field{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23edf1f4' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='10' cy='10' r='6.5'/%3E%3Cpath d='M15 15l6 6'/%3E%3C/svg%3E")}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 *{box-sizing:border-box;min-width:0}
@@ -48,15 +51,24 @@ b,strong{font-weight:700}
 .nav a:hover{text-decoration:none;color:#000;background:linear-gradient(var(--wash),var(--wash)) no-repeat 50% 50%/100% 1.45em;padding-inline:6px;margin-inline:-6px}
 .nav a[aria-current]{text-decoration:none;color:#000;background:linear-gradient(var(--spot),var(--spot)) no-repeat 50% 50%/100% 1.45em;padding-inline:6px;margin-inline:-6px}
 .nav .lang a{color:var(--mute)}
-.nav .lang{padding-left:20px;border-left:1px solid var(--hair)}
+.nav .lang{padding-left:20px;border-left:1px solid var(--hair);display:flex;align-items:center;gap:14px}
+/* light/dark switch: sun and moon, the one in use on the caption blue */
+.mode{display:inline-flex;flex:none;padding:0;border:1.5px solid var(--ink);background:none;color:var(--ink);cursor:pointer}
+.mode svg{display:block;width:28px;height:24px;padding:4px 6px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.mode .sun,:root[data-theme=dark] .mode .moon{background:var(--spot);color:#000}
+:root[data-theme=dark] .mode .sun{background:none;color:inherit}
+@media (hover:hover){.mode:hover .moon,:root[data-theme=dark] .mode:hover .sun{background:var(--wash);color:#000}
+:root[data-theme=dark] .mode:hover .moon{background:var(--spot)}}
+.mode:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 @media (max-width:600px){.nav{gap:0 16px;font-size:15px}.nav .lang{padding-left:14px}.hd{position:relative}.nav .lang{position:absolute;right:0;top:clamp(16px,2.4vw,30px);border:0;padding-left:0}}
 
 /* home: a comics page */
 .comic{padding-top:clamp(28px,4vw,52px)}
 .page{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gut);container-type:inline-size}
 .opening{position:relative;container-type:inline-size;grid-column:1/-1;background:var(--spot);color:#000;border:var(--frame);padding:clamp(20px,3vw,40px) clamp(22px,3.2vw,44px) clamp(18px,2.6vw,34px)}
-/* the opening sentence scales with its box (cqi), so on a computer the English one always fits on three lines */
-.opening .big{font-size:clamp(22px,3.8cqi,36px);line-height:1.14;letter-spacing:-.024em;max-width:none;margin:0}
+/* the opening sentence scales with its box (cqi), so on a computer it stays on three lines in both languages; in English the break after "as a medium" (br.cut) sets the first line, and goes away on narrow screens */
+.opening .big{font-size:clamp(22px,3.2cqi,36px);line-height:1.14;letter-spacing:-.024em;max-width:none;margin:0}
+@container (max-width:599px){.opening .big .cut{display:none}}
 .opening .sub{margin:clamp(16px,2vw,26px) 0 0;max-width:46em}
 .cell{position:relative;display:block;height:calc((100cqw - 2*var(--gut))/3*.75);border:var(--frame);background:#fff;overflow:hidden;color:#000;text-decoration:none;animation:ink .45s cubic-bezier(.2,.7,.2,1) both}
 .cell:nth-child(3){animation-delay:.06s}.cell:nth-child(4){animation-delay:.12s}.cell:nth-child(5){animation-delay:.18s}.cell:nth-child(6){animation-delay:.24s}
@@ -66,9 +78,8 @@ b,strong{font-weight:700}
 .cell .cap{position:absolute;left:10px;top:10px;z-index:1;max-width:calc(100% - 20px)}
 a.cell:hover .cap{background:var(--wash)}
 a.cell:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-.burst{position:absolute;right:12px;top:10px;z-index:1;width:76px;height:76px;display:grid;place-items:center;background:var(--deep);color:var(--deep-ink);font-weight:700;font-size:17px;letter-spacing:-.01em;clip-path:polygon(50% 0,59% 17%,75% 7%,76% 26%,93% 25%,85% 41%,100% 50%,85% 59%,93% 75%,76% 74%,75% 93%,59% 83%,50% 100%,41% 83%,25% 93%,24% 74%,7% 75%,15% 59%,0 50%,15% 41%,7% 25%,24% 26%,25% 7%,41% 17%)}
 @media (max-width:900px){.page{grid-template-columns:repeat(2,minmax(0,1fr))}.cell{height:calc((100cqw - var(--gut))/2*.75)}}
-@media (max-width:600px){.page{grid-template-columns:minmax(0,1fr)}.cell,.cell.wide{grid-column:auto;height:auto;aspect-ratio:4/3}.cell .cap{left:7px;top:7px}.burst{width:62px;height:62px;font-size:15px;top:auto;bottom:10px}}
+@media (max-width:600px){.page{grid-template-columns:minmax(0,1fr)}.cell,.cell.wide{grid-column:auto;height:auto;aspect-ratio:4/3}.cell .cap{left:7px;top:7px}}
 
 .label{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;border-top:2px solid var(--ink);margin-bottom:clamp(24px,3vw,40px)}
 .label h2{font-size:16px;font-weight:700;letter-spacing:0;background:var(--spot);color:#000;border:2px solid #000;border-top:0;padding:4px 11px 5px}
@@ -92,7 +103,9 @@ a.cell:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 /* inside pages */
 .ptitle{font-size:clamp(40px,6.2vw,76px);line-height:1.02;letter-spacing:-.035em;margin:clamp(48px,8vw,112px) 0 clamp(18px,2.4vw,28px)}
 .lead{font-size:clamp(19px,1.7vw,22px);line-height:1.45;max-width:36em;margin:0 0 clamp(36px,5vw,64px);color:var(--ink)}
-.sect{background:var(--paper);border-top:2px solid var(--ink);border-bottom:1px solid var(--hair)}
+/* page bar (Off panel, projects): no rules under the title; a hairline only while it sticks to the top, where the browser can tell */
+.sect{background:var(--paper);container-type:scroll-state}
+@container scroll-state(stuck:top){.sect .wrap{box-shadow:0 1px 0 var(--hair)}}
 .sect .wrap{display:flex;gap:4px 26px;overflow-x:auto;scrollbar-width:none}
 .sect a{flex:none;display:inline-block;padding:12px 0;text-decoration:none;font-size:15px;color:var(--mute)}
 .sect a:hover{color:var(--ink)}
@@ -132,7 +145,7 @@ a.cell:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .outs li:last-child{border-bottom:1px solid var(--hair)}
 
 /* research overview: a catalogue of projects */
-.plist{border-top:2px solid var(--ink)}
+.plist{border-top:0}
 .prow{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,64px);align-items:start;padding:clamp(28px,4vw,44px) 0;border-bottom:1px solid var(--hair)}
 .prow .meta{font-size:14px;color:var(--mute);margin:0 0 8px}
 .prow .h2 a{text-decoration:none}
@@ -194,7 +207,7 @@ a.cell:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .chips{display:flex;flex-direction:column}
 .chip{font:inherit;font-size:15px;color:var(--mute);background:none;border:0;padding:9px 8px;min-height:40px;cursor:pointer;display:flex;justify-content:space-between;gap:12px;text-align:left;border-top:1px solid var(--hair)}
 .chip:hover{color:var(--ink)}
-.chip:not([aria-pressed=true]):hover{background:var(--wash)}
+.chip:not([aria-pressed=true]):hover{background:var(--wash);color:#000}
 .chip[aria-pressed=true]{color:#000;background:var(--spot);font-weight:700}
 .chip span{font-weight:400;font-variant-numeric:tabular-nums}
 .count{font-size:14px;color:var(--mute);margin:12px 0 0}
@@ -206,7 +219,7 @@ a.cell:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .split{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:clamp(28px,5vw,72px);align-items:start}
 @media (min-width:861px){.split>aside{position:sticky;top:72px}}
 @media (max-width:860px){.split{grid-template-columns:minmax(0,1fr)}}
-.aside{border-top:2px solid var(--ink);padding-top:14px;font-size:15px;line-height:1.5}
+.aside{padding-top:0;font-size:15px;line-height:1.5}
 .aside h2{font-size:17px;font-weight:700;margin:0 0 10px}
 .yb a,.yb button{display:grid;grid-template-columns:3em minmax(0,1fr) 1.6em;gap:10px;align-items:center;text-decoration:none;padding:3px 0;font-size:14px;font-variant-numeric:tabular-nums}
 .yb a span:last-child,.yb button span:last-child{text-align:right;color:var(--mute)}
@@ -223,6 +236,8 @@ a.cell:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .rows{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:0 clamp(24px,4vw,56px)}
 .rows>h2{font-size:17px;font-weight:700;line-height:1.4;border-top:2px solid var(--ink);padding:14px 0 6px}
 .rows>div{border-top:1px solid var(--hair);padding:14px 0 clamp(26px,3vw,40px)}
+/* no rules between the page title and the first section (as in About) */
+.rows>h2:first-child,.rows>h2:first-child+div{border-top:0}
 @media (max-width:860px){.rows{grid-template-columns:minmax(0,1fr)}.rows>div{border-top:0;padding-top:4px}}
 .plain{list-style:none;margin:0;padding:0}
 .plain>li{padding:0 0 12px}
@@ -240,6 +255,7 @@ details>summary:hover{color:var(--ink)}
 @media (max-width:760px){.foot .cols{grid-template-columns:minmax(0,1fr)}}
 
 /* 404 */
+.ptitle.n404{font-size:clamp(96px,16vw,200px);line-height:.9;letter-spacing:-.045em}
 .lost{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
 @media (max-width:760px){.lost{grid-template-columns:minmax(0,1fr)}}
 .pagefoot{text-align:right;font-size:15px;margin:12px 0 0}
@@ -324,6 +340,7 @@ a.mail{white-space:nowrap}
 /* events: organised events in one column */
 .events{display:grid;grid-template-columns:minmax(0,1fr);max-width:60em}
 .ev{border-top:1px solid var(--hair);padding:16px 0 22px}
+.events>.ev:first-child{border-top:0}
 .ev .when{font-size:14px;color:var(--mute);margin:0 0 6px}
 .ev h3{font-size:20px;line-height:1.25;letter-spacing:-.01em;margin:0 0 8px;max-width:36em}
 .ev p{font-size:15px;line-height:1.5;margin:0 0 6px;max-width:44em}

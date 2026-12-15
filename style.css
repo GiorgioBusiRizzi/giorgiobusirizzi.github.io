@@ -1,7 +1,7 @@
 /* VOICE   personal and discursive; quiet, gallery-like presentation
    IDEA    a comics page printed in three colours: black ink, white paper and the colour of the captions
    PICTURE the home is a page of panels read in order, 2014 to 2028, opened by a caption; each project has its panel
-   COLOUR  white paper, black ink, the mid blue of Claudia Cerulo's Nostalgia drawing for captions, boxes and highlights, and a soft yellow under the pointer
+   COLOUR  white paper, black ink and the blues of Claudia Cerulo's Nostalgia drawing: the mid blue for captions, boxes and highlights, the light blue under the pointer; a soft yellow under the pointer only on the project panels and the profile box
    TYPE    Helvetica Neue where installed, TeX Gyre Heros elsewhere; regular weight for display, bold for captions
    LAYOUT  name left and menu right; panels with black frames and white gutters; inside pages: text beside its panel or index */
 
@@ -10,8 +10,8 @@
 @font-face{font-family:"GBR Sans";src:local("Helvetica Neue Bold"),local("HelveticaNeue-Bold"),url("fonts/heros-bold.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
 @font-face{font-family:"GBR Sans";src:local("Helvetica Neue Bold Italic"),local("HelveticaNeue-BoldItalic"),url("fonts/heros-bolditalic.woff2") format("woff2");font-weight:700;font-style:italic;font-display:swap}
 
-/* --spot (and --deep, --dots): the mid blue of Claudia Cerulo's Nostalgia drawing, for captions, boxes and highlights; --wash: a soft yellow that goes with the blues, used for hover (see ISTRUZIONI) */
-:root{color-scheme:light;--spot:#73a3c7;--wash:#f6df8a;--deep:#73a3c7;--deep-ink:#000000;--dots:#73a3c7;--paper:#ffffff;--ink:#000000;--mute:#6e6e6e;--hair:#e4e4e4;--line:#bdbdbd;--frame:2.5px solid #000;--gap:clamp(20px,2.4vw,32px);--gut:clamp(10px,1.1vw,14px)}
+/* --spot (and --deep, --dots): the mid blue of Claudia Cerulo's Nostalgia drawing, for captions, boxes and highlights (and for the year charts under the pointer); --wash: her light blue, for hover; --sun: a soft yellow, for hover on the project panels and the profile box (see ISTRUZIONI) */
+:root{color-scheme:light;--spot:#73a3c7;--wash:#c1d6e6;--sun:#f6df8a;--deep:#73a3c7;--deep-ink:#000000;--dots:#73a3c7;--paper:#ffffff;--ink:#000000;--mute:#6e6e6e;--hair:#e4e4e4;--line:#bdbdbd;--frame:2.5px solid #000;--gap:clamp(20px,2.4vw,32px);--gut:clamp(10px,1.1vw,14px)}
 /* dark theme, chosen with the sun/moon button next to the language (site.js keeps the choice): night paper, light ink; captions, sheets and drawings stay as printed */
 :root[data-theme=dark]{color-scheme:dark;--paper:#111b23;--ink:#edf1f4;--mute:#a3b1bd;--hair:#273440;--line:#566673}
 :root[data-theme=dark] .field{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23edf1f4' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='10' cy='10' r='6.5'/%3E%3Cpath d='M15 15l6 6'/%3E%3C/svg%3E")}
@@ -76,7 +76,7 @@ b,strong{font-weight:700}
 .cell.wide{grid-column:span 2}
 .cell img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .cell .cap{position:absolute;left:10px;top:10px;z-index:1;max-width:calc(100% - 20px)}
-a.cell:hover .cap{background:var(--wash)}
+a.cell:hover .cap{background:var(--sun)}
 a.cell:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 @media (max-width:900px){.page{grid-template-columns:repeat(2,minmax(0,1fr))}.cell{height:calc((100cqw - var(--gut))/2*.75)}}
 @media (max-width:600px){.page{grid-template-columns:minmax(0,1fr)}.cell,.cell.wide{grid-column:auto;height:auto;aspect-ratio:4/3}.cell .cap{left:7px;top:7px}}
@@ -227,7 +227,7 @@ a.cell:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .yb a span:last-child,.yb button span:last-child{text-align:right;color:var(--mute)}
 .yb i{display:block;height:8px;background:var(--ink);width:calc(var(--v,0)*100%)}
 .yb a:not([href]){color:var(--mute)}
-.yb a[href]:hover i,.yb button:hover i{background:var(--wash);outline:1.5px solid #000}
+.yb a[href]:hover i,.yb button:hover i{background:var(--spot)}
 .yb button[aria-pressed=true] i{background:var(--spot);outline:1.5px solid #000}
 .yb button{width:100%;font-family:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
 .yb button[aria-pressed=true]{font-weight:700}
@@ -273,7 +273,7 @@ summary:hover{color:#000;background:linear-gradient(var(--wash),var(--wash)) no-
 .vframe{position:relative;display:block;aspect-ratio:16/9;border:var(--frame);background:#fff;overflow:hidden;color:#000;text-decoration:none}
 .vframe::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,var(--dots) 0 2.1px,transparent 2.4px) 0 0/9px 9px;-webkit-mask-image:radial-gradient(ellipse 85% 95% at 100% 100%,#000 10%,transparent 100%);mask-image:radial-gradient(ellipse 85% 95% at 100% 100%,#000 10%,transparent 100%)}
 .vframe .cap{position:absolute;left:10px;top:10px;z-index:1;max-width:calc(100% - 20px)}
-.vframe:hover .cap{background:var(--wash)}
+.vframe:hover .cap{background:var(--sun)}
 .play{position:absolute;left:50%;top:58%;width:74px;height:74px;transform:translate(-50%,-50%);background:#fff;border:var(--frame);border-radius:50%}
 .play::after{content:"";position:absolute;left:29px;top:21px;border-style:solid;border-width:15px 0 15px 24px;border-color:transparent transparent transparent #000}
 .vid .m{color:var(--mute);font-size:15px;line-height:1.5;margin-top:10px}
@@ -309,14 +309,18 @@ summary:hover{color:#000;background:linear-gradient(var(--wash),var(--wash)) no-
 }
 @media (min-width:1100px) and (min-height:700px){.idcard{position:sticky;top:28px}}
 
-/* the portrait and the name in the profile column lead to About, where the portrait is large */
-.idpiclink{display:block}
+/* the portrait opens large */
+.idzoom{display:block;cursor:zoom-in}
+.idzoom:focus-visible{outline:3px solid var(--ink);outline-offset:4px;border-radius:50%}
+dialog.zoom{padding:0;border:var(--frame);background:#fff;width:min(88vw,88vh,900px);max-width:none;overflow:visible}
+dialog.zoom::backdrop{background:rgba(0,0,0,.72)}
+dialog.zoom img{display:block;width:100%;height:auto}
+dialog.zoom .cap{position:absolute;left:12px;bottom:12px;margin:0}
+.zclose{position:absolute;top:-16px;right:-16px;width:36px;height:36px;border-radius:50%;border:2px solid #000;background:var(--spot);color:#000;font-family:inherit;font-size:24px;font-weight:700;line-height:1;padding:0 0 2px;cursor:pointer}
+/* the name box in the profile column leads to About */
 .idcap a{display:block;color:inherit;text-decoration:none}
-.idcap:has(a:hover),.idcard:has(.idpiclink:hover) .idcap{background:var(--wash)}
+.idcap:has(a:hover){background:var(--sun)}
 .idcap a:focus-visible{outline:3px solid var(--ink);outline-offset:5px}
-figure.art{margin:0}
-.art.sq{aspect-ratio:1}
-.art figcaption.cap{position:absolute;left:12px;bottom:12px;z-index:1;margin:0}
 /* envelope before "Email" */
 .ico{width:1.05em;height:.8em;margin-right:.45em;vertical-align:-.04em}
 .ico.ib{height:1.05em;vertical-align:-.17em}
@@ -353,8 +357,3 @@ a.mail{white-space:nowrap}
 .ev h3{font-size:20px;line-height:1.25;letter-spacing:-.01em;margin:0 0 8px;max-width:36em}
 .ev p{font-size:15px;line-height:1.5;margin:0 0 6px;max-width:44em}
 /* the opening caption leads to About; like the panel captions, it turns white under the pointer */
-.opening .big a{color:inherit;text-decoration:none}
-.opening .big a::after{content:"";position:absolute;inset:0}
-.opening:hover{background:var(--wash)}
-.opening .big a:focus-visible{outline:none}
-.opening:focus-within{outline:3px solid var(--ink);outline-offset:3px}

@@ -206,12 +206,12 @@ a.cell:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .ptype>h2{font-size:clamp(24px,2.8vw,32px);letter-spacing:-.02em;margin-bottom:6px}
 .empty{color:var(--mute)}
 
-.events{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(28px,4vw,64px)}
+.events{display:grid;grid-template-columns:minmax(0,1fr);max-width:60em}
 .ev{border-top:1px solid var(--hair);padding:16px 0 22px}
 .ev .when{font-size:14px;color:var(--mute);margin:0 0 6px}
 .ev h3{font-size:20px;line-height:1.25;letter-spacing:-.01em;margin:0 0 8px}
-.ev p{font-size:15px;line-height:1.5;margin:0 0 6px}
-@media (max-width:760px){.events{grid-template-columns:minmax(0,1fr)}}
+.ev p{font-size:15px;line-height:1.5;margin:0 0 6px;max-width:44em}
+.ev h3{max-width:36em}
 .split{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:clamp(28px,5vw,72px);align-items:start}
 @media (min-width:861px){.split>aside{position:sticky;top:72px}}
 @media (max-width:860px){.split{grid-template-columns:minmax(0,1fr)}}
@@ -220,12 +220,13 @@ a.cell:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .yb a,.yb button{display:grid;grid-template-columns:3em minmax(0,1fr) 1.6em;gap:10px;align-items:center;text-decoration:none;padding:3px 0;font-size:14px;font-variant-numeric:tabular-nums}
 .yb a span:last-child,.yb button span:last-child{text-align:right;color:var(--mute)}
 .yb i{display:block;height:8px;background:var(--ink);width:calc(var(--v,0)*100%)}
-.yb a:hover i,.yb button:hover i,.yb button[aria-pressed=true] i{background:var(--spot);outline:1.5px solid #000}
+.yb a:not([href]){color:var(--mute)}
+.yb a[href]:hover i,.yb button:hover i,.yb button[aria-pressed=true] i{background:var(--spot);outline:1.5px solid #000}
 .yb button{width:100%;font-family:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
 .yb button[aria-pressed=true]{font-weight:700}
 .yb button:disabled{cursor:default;color:var(--mute)}
 #list>.yb{margin-bottom:clamp(36px,4vw,56px)}
-#yrows{display:grid;grid-auto-flow:column;column-gap:clamp(20px,3vw,44px)}
+#yrows,#trows{display:grid;grid-auto-flow:column;column-gap:clamp(20px,3vw,44px)}
 
 .rows{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:0 clamp(24px,4vw,56px)}
 .rows>h2{font-size:17px;font-weight:700;line-height:1.4;border-top:2px solid var(--ink);padding:14px 0 6px}
@@ -309,3 +310,8 @@ a.mail{white-space:nowrap}
 .funder{margin:0;background:#fff;border:var(--frame);border-top:0;padding:14px clamp(16px,2vw,24px)}
 .funder img{display:block;width:auto;height:48px}
 .funder img.fwo{height:42px}
+
+/* talks in one column: the chart above the years, "Visiting" after the invited talks */
+.part>.yb{max-width:60em;margin:0 0 clamp(8px,1vw,16px)}
+.visiting{max-width:44em;margin-top:clamp(36px,4vw,56px)}
+.opanel .lead{margin:0}

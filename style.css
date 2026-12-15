@@ -131,11 +131,6 @@ a.cell:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .outs{list-style:none;margin:0;padding:0}
 .outs li{padding:9px 0;border-top:1px solid var(--hair);font-size:15px;line-height:1.5}
 .outs li:last-child{border-bottom:1px solid var(--hair)}
-.threads{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px clamp(28px,4vw,64px)}
-.threads>div{border-top:1px solid var(--hair);padding:16px 0 20px}
-.threads h3{font-size:20px;letter-spacing:-.01em;margin:0 0 8px}
-.threads p{margin:0;max-width:38em}
-@media (max-width:760px){.threads{grid-template-columns:minmax(0,1fr)}}
 
 /* research overview: a catalogue of projects */
 .plist{border-top:2px solid var(--ink)}
@@ -206,12 +201,6 @@ a.cell:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .ptype>h2{font-size:clamp(24px,2.8vw,32px);letter-spacing:-.02em;margin-bottom:6px}
 .empty{color:var(--mute)}
 
-.events{display:grid;grid-template-columns:minmax(0,1fr);max-width:60em}
-.ev{border-top:1px solid var(--hair);padding:16px 0 22px}
-.ev .when{font-size:14px;color:var(--mute);margin:0 0 6px}
-.ev h3{font-size:20px;line-height:1.25;letter-spacing:-.01em;margin:0 0 8px}
-.ev p{font-size:15px;line-height:1.5;margin:0 0 6px;max-width:44em}
-.ev h3{max-width:36em}
 .split{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:clamp(28px,5vw,72px);align-items:start}
 @media (min-width:861px){.split>aside{position:sticky;top:72px}}
 @media (max-width:860px){.split{grid-template-columns:minmax(0,1fr)}}
@@ -226,7 +215,7 @@ a.cell:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .yb button[aria-pressed=true]{font-weight:700}
 .yb button:disabled{cursor:default;color:var(--mute)}
 #list>.yb{margin-bottom:clamp(36px,4vw,56px)}
-#yrows,#trows{display:grid;grid-auto-flow:column;column-gap:clamp(20px,3vw,44px)}
+#yrows{display:grid;grid-auto-flow:column;column-gap:clamp(20px,3vw,44px)}
 
 .rows{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:0 clamp(24px,4vw,56px)}
 .rows>h2{font-size:17px;font-weight:700;line-height:1.4;border-top:2px solid var(--ink);padding:14px 0 6px}
@@ -311,7 +300,20 @@ a.mail{white-space:nowrap}
 .funder img{display:block;width:auto;height:48px}
 .funder img.fwo{height:42px}
 
-/* talks in one column: the chart above the years, "Visiting" after the invited talks */
-.part>.yb{max-width:60em;margin:0 0 clamp(8px,1vw,16px)}
-.visiting{max-width:44em;margin-top:clamp(36px,4vw,56px)}
 .opanel .lead{margin:0}
+/* About: the other threads as an imagined interview */
+.dialogue p{margin:0 0 14px}
+.dialogue .q{width:fit-content;max-width:100%;background:var(--spot);color:#000;border:2px solid #000;padding:4px 10px 5px;font-size:15px;font-weight:700;line-height:1.35;margin:30px 0 10px}
+.dialogue .q:first-child{margin-top:0}
+/* teaching: Ghent courses year by year */
+.ylist .m+.t{margin-top:12px}
+.ylist>li:first-child{border-top:0;padding-top:0}
+/* CV: levels as squares; languages on the six CEFR steps, tools on three */
+.lvl{list-style:none;margin:0;padding:0}
+.lvl li{display:grid;grid-template-columns:minmax(0,7.5em) auto minmax(0,1fr);gap:2px 14px;align-items:center;padding:4px 0}
+.lvl.tools li{grid-template-columns:minmax(0,10em) auto minmax(0,1fr);align-items:baseline}
+.dots{display:inline-flex;gap:3px}
+.dots i{display:block;width:11px;height:11px;border:1.5px solid var(--ink)}
+.dots i.f{background:var(--spot)}
+.lvl-note{font-size:14px;color:var(--mute);margin:10px 0 0}
+@media (max-width:520px){.lvl li{grid-template-columns:minmax(0,6.5em) auto minmax(0,1fr);gap:2px 10px}.lvl.tools li{grid-template-columns:minmax(0,1fr) auto}.lvl.tools li>span:last-child{grid-column:1/-1}}

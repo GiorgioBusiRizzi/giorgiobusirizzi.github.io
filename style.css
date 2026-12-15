@@ -60,7 +60,8 @@ b,strong{font-weight:700}
 @media (hover:hover){.mode:hover .moon,:root[data-theme=dark] .mode:hover .sun{background:var(--wash);color:#000}
 :root[data-theme=dark] .mode:hover .moon{background:var(--spot)}}
 .mode:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-@media (max-width:600px){.nav{gap:0 16px;font-size:15px}.nav .lang{padding-left:14px}.hd{position:relative}.nav .lang{position:absolute;right:0;top:clamp(16px,2.4vw,30px);border:0;padding-left:0}}
+/* on phones the menu wraps into rows of similar length, so no item is left alone on the last row */
+@media (max-width:600px){.nav{display:block;text-wrap:balance;margin-right:-12px;font-size:15px}.nav>li:not(.lang){display:inline-block;margin-right:12px}.nav .lang{padding-left:14px}.hd{position:relative}.nav .lang{position:absolute;right:0;top:clamp(16px,2.4vw,30px);border:0;padding-left:0}}
 
 /* home: a comics page */
 .comic{padding-top:clamp(28px,4vw,52px)}
@@ -99,6 +100,11 @@ a.cell:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .list .when{color:var(--mute);font-size:15px;line-height:1.75;white-space:nowrap}
 .list p{margin:0;max-width:44em}
 @media (max-width:600px){.list>li{grid-template-columns:minmax(0,1fr)}}
+/* the News page: the same list as on the home, with room for a title, several paragraphs and pictures */
+.news>li{scroll-margin-top:16px}
+.news>li>div>*+*{margin-top:.75em}
+.news .nt{font-size:clamp(19px,1.9vw,22px);font-weight:700;line-height:1.3;letter-spacing:-.01em;max-width:32em}
+.news img{display:block;max-width:100%;height:auto}
 
 /* inside pages */
 .ptitle{font-size:clamp(40px,6.2vw,76px);line-height:1.02;letter-spacing:-.035em;margin:clamp(48px,8vw,112px) 0 clamp(18px,2.4vw,28px)}
@@ -320,6 +326,7 @@ dialog.zoom .cap{position:absolute;left:12px;bottom:12px;margin:0}
 /* the name box in the profile column leads to About */
 .idcap a{display:block;color:inherit;text-decoration:none}
 .idcap:has(a:hover){background:var(--sun)}
+.idcap a:hover{background:none}
 .idcap a:focus-visible{outline:3px solid var(--ink);outline-offset:5px}
 /* envelope before "Email" */
 .ico{width:1.05em;height:.8em;margin-right:.45em;vertical-align:-.04em}

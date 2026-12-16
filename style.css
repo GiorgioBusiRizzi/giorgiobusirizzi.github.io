@@ -288,7 +288,8 @@ summary:hover>span{background:var(--wash);color:#000;-webkit-box-decoration-brea
 @media (max-width:760px){.vids{grid-template-columns:minmax(0,1fr)}}
 .sheet.prof{max-width:36em;grid-template-columns:minmax(6em,9em) minmax(0,1fr)}
 .sheet.prof a{overflow-wrap:anywhere}
-@media (max-width:600px){.sheet.prof{grid-template-columns:minmax(0,1fr)}.sheet.prof dt{border-bottom:0;padding-bottom:0}.sheet.prof dd{padding-top:2px}}
+/* on phones every sheet puts the label above its value, so the values get the whole width */
+@media (max-width:600px){.sheet{grid-template-columns:minmax(0,1fr)}.sheet dt{border-bottom:0;padding-bottom:0}.sheet dd{padding-top:2px}}
 
 /* profile column: portrait, a caption with name and role, links.
    Wide screens: at the left of every page, sticky. Narrow screens: at the bottom, before the footer. */
@@ -338,18 +339,24 @@ dialog.zoom .cap{position:absolute;left:12px;bottom:12px;margin:0}
 .ico{width:1.05em;height:.8em;margin-right:.45em;vertical-align:-.04em}
 .ico.ib{height:1.05em;vertical-align:-.17em}
 a.mail{white-space:nowrap}
-/* funding: EU flag with the funding statement, FWO logo */
+/* the strip under a project sheet: the logos of the funder and of the universities, centred side by side */
 .schedacol{display:flex;flex-direction:column;min-width:0}
-.funder{margin:0;background:#fff;border:var(--frame);border-top:0;padding:14px clamp(16px,2vw,24px)}
-.funder img{display:block;width:auto;height:48px;margin-inline:auto}
+.funder{margin:0;background:#fff;border:var(--frame);border-top:0;padding:14px clamp(16px,2vw,24px);display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:14px clamp(16px,1.5vw,22px)}
+.funder img{display:block;width:auto;height:48px}
 .funder .dk{display:none}
-/* dark theme: the strip takes the colour of the page and shows the logos made for dark backgrounds,
-   the EU statement in white with a white border round the flag (1/25 of its height), and the FWO logo in white */
+/* dark theme: the strip takes the colour of the page and shows the versions of the logos made for dark backgrounds
+   (the EU statement in white with a white border round the flag, 1/25 of its height; the others in white;
+   the ERC logo with white lettering; KU Leuven has its own blue box and stays the same) */
 :root[data-theme=dark] .funder{background:none}
 :root[data-theme=dark] .funder .lt{display:none}
 :root[data-theme=dark] .funder .dk{display:block}
-:root[data-theme=dark] .funder img.dk:not(.fwo){height:52px;margin-block:-2px}
-.funder img.fwo{height:40px}
+:root[data-theme=dark] .funder img.eu.dk{height:52px;margin-block:-2px}
+.funder img.fwo,.funder img.kul{height:40px}
+.funder img.nanterre{height:36px}
+.funder img.iulm{height:40px}
+.funder img.ugent,.funder img.comics{height:72px}
+.funder img.erc{height:96px}
+.funder img.unibo{height:88px}
 
 /* the Off panel drawing, under the opening line */
 .oart{width:min(100%,480px);margin-bottom:clamp(40px,6vw,80px)}

@@ -149,9 +149,6 @@ main>.wrap:first-child+.part{padding-top:0}
 .tl-now{position:absolute;top:-6px;bottom:-2px;width:2px;background:var(--ink);left:calc(var(--n)/24*100%)}
 .tl-nowlab{position:absolute;top:-28px;left:0;transform:translateX(-50%)}
 @media (max-width:600px){.tl-row{grid-template-columns:minmax(0,1fr)}.tl-axis,.tl-over{margin-left:0;left:0}}
-.outs{list-style:none;margin:0;padding:0}
-.outs li{padding:9px 0;border-top:1px solid var(--hair);font-size:15px;line-height:1.5}
-.outs li:last-child{border-bottom:1px solid var(--hair)}
 
 /* research overview: a catalogue of projects */
 .plist{border-top:0}
@@ -344,8 +341,15 @@ a.mail{white-space:nowrap}
 /* funding: EU flag with the funding statement, FWO logo */
 .schedacol{display:flex;flex-direction:column;min-width:0}
 .funder{margin:0;background:#fff;border:var(--frame);border-top:0;padding:14px clamp(16px,2vw,24px)}
-.funder img{display:block;width:auto;height:48px}
-.funder img.fwo{height:42px}
+.funder img{display:block;width:auto;height:48px;margin-inline:auto}
+.funder .dk{display:none}
+/* dark theme: the strip takes the colour of the page and shows the logos made for dark backgrounds,
+   the EU statement in white with a white border round the flag (1/25 of its height), and the FWO logo in white */
+:root[data-theme=dark] .funder{background:none}
+:root[data-theme=dark] .funder .lt{display:none}
+:root[data-theme=dark] .funder .dk{display:block}
+:root[data-theme=dark] .funder img.dk:not(.fwo){height:52px;margin-block:-2px}
+.funder img.fwo{height:40px}
 
 /* the Off panel drawing, under the opening line */
 .oart{width:min(100%,480px);margin-bottom:clamp(40px,6vw,80px)}

@@ -66,12 +66,13 @@ b,strong{font-weight:700}
 /* home: a comics page */
 .comic{padding-top:clamp(28px,4vw,52px)}
 .page{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gut);container-type:inline-size}
-.opening{position:relative;container-type:inline-size;grid-column:1/-1;background:var(--spot);color:#000;border:var(--frame);padding:clamp(20px,3vw,40px) clamp(22px,3.2vw,44px) clamp(18px,2.6vw,34px)}
+.opening{position:relative;container-type:inline-size;grid-column:1/-1;background:var(--spot);color:#000;border:var(--frame);padding:clamp(14px,1.6vw,22px) clamp(22px,3.2vw,44px)}
 /* the opening sentence scales with its box (cqi); the balloon sits on the right, as tall as the box, and the sentence keeps to its left.
    On phones the balloon goes up in the right corner and the sentence flows round it */
-.opening .big{font-size:clamp(22px,3.8cqi,36px);line-height:1.14;letter-spacing:-.024em;max-width:none;margin:0;padding-right:calc(27% + clamp(16px,2.4cqi,32px))}
-.opening .obal{position:absolute;right:clamp(18px,2.6cqi,36px);top:50%;transform:translateY(-50%);width:27%;max-width:270px;height:calc(100% - 2 * clamp(12px,1.6cqi,22px));max-height:250px;object-fit:contain;object-position:right center}
-@container (max-width:599px){.opening .big{padding-right:0}.opening .obal{position:static;float:right;transform:none;width:34%;height:auto;margin:4px 0 8px 14px}}
+.opening{display:grid;grid-template-columns:minmax(0,1fr) 25%;column-gap:clamp(20px,3cqi,40px);align-items:center}
+.opening .big{grid-column:1;grid-row:1;font-size:clamp(21px,3.7cqi,34px);line-height:1.16;letter-spacing:-.02em;max-width:none;margin:0;text-wrap:pretty}
+.opening .obal{grid-column:2;grid-row:1;width:100%;height:auto;display:block}
+@container (max-width:599px){.opening{display:block}.opening .obal{float:right;width:34%;margin:4px 0 8px 14px}}
 .opening .sub{margin:clamp(16px,2vw,26px) 0 0;max-width:46em}
 .cell{position:relative;display:block;height:calc((100cqw - 2*var(--gut))/3*.75);border:var(--frame);background:#fff;overflow:hidden;color:#000;text-decoration:none;animation:ink .45s cubic-bezier(.2,.7,.2,1) both}
 .cell:nth-child(3){animation-delay:.06s}.cell:nth-child(4){animation-delay:.12s}.cell:nth-child(5){animation-delay:.18s}.cell:nth-child(6){animation-delay:.24s}

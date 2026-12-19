@@ -10,8 +10,8 @@
 @font-face{font-family:"GBR Sans";src:local("Helvetica Neue Bold"),local("HelveticaNeue-Bold"),url("fonts/heros-bold.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
 @font-face{font-family:"GBR Sans";src:local("Helvetica Neue Bold Italic"),local("HelveticaNeue-BoldItalic"),url("fonts/heros-bolditalic.woff2") format("woff2");font-weight:700;font-style:italic;font-display:swap}
 
-/* --spot (and --deep, --dots): the mid blue of Claudia Cerulo's Nostalgia drawing, for captions, boxes and highlights (and for the year charts under the pointer); --wash: her light blue, for hover; --sun: a soft yellow, for hover on the project panels and the profile box (see ISTRUZIONI) */
-:root{color-scheme:light;--spot:#73a3c7;--wash:#c1d6e6;--sun:#f6df8a;--deep:#73a3c7;--deep-ink:#000000;--dots:#73a3c7;--paper:#ffffff;--ink:#000000;--mute:#6e6e6e;--hair:#e4e4e4;--line:#bdbdbd;--frame:2.5px solid #000;--gap:clamp(20px,2.4vw,32px);--gut:clamp(10px,1.1vw,14px)}
+/* --spot (and --deep, --dots): the mid blue of the balloon drawn for the home page, for captions, boxes and highlights (and for the year charts under the pointer); --wash: her light blue, for hover; --sun: a soft yellow, for hover on the project panels and the profile box (see ISTRUZIONI) */
+:root{color-scheme:light;--spot:#61a2c8;--wash:#c1d6e6;--sun:#f6df8a;--deep:#61a2c8;--deep-ink:#000000;--dots:#61a2c8;--paper:#ffffff;--ink:#000000;--mute:#6e6e6e;--hair:#e4e4e4;--line:#bdbdbd;--frame:2.5px solid #000;--gap:clamp(20px,2.4vw,32px);--gut:clamp(10px,1.1vw,14px)}
 /* dark theme, chosen with the sun/moon button next to the language (site.js keeps the choice): night paper, light ink; captions, sheets and drawings stay as printed */
 :root[data-theme=dark]{color-scheme:dark;--paper:#111b23;--ink:#edf1f4;--mute:#a3b1bd;--hair:#273440;--line:#566673}
 :root[data-theme=dark] .field{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23edf1f4' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='10' cy='10' r='6.5'/%3E%3Cpath d='M15 15l6 6'/%3E%3C/svg%3E")}
@@ -67,9 +67,11 @@ b,strong{font-weight:700}
 .comic{padding-top:clamp(28px,4vw,52px)}
 .page{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gut);container-type:inline-size}
 .opening{position:relative;container-type:inline-size;grid-column:1/-1;background:var(--spot);color:#000;border:var(--frame);padding:clamp(20px,3vw,40px) clamp(22px,3.2vw,44px) clamp(18px,2.6vw,34px)}
-/* the opening sentence scales with its box (cqi), so on a computer it stays on three lines in both languages; in English the break after "as a medium" (br.cut) sets the first line, and goes away on narrow screens */
-.opening .big{font-size:clamp(22px,3.2cqi,36px);line-height:1.14;letter-spacing:-.024em;max-width:none;margin:0}
-@container (max-width:599px){.opening .big .cut{display:none}}
+/* the opening sentence scales with its box (cqi); the balloon sits on the right, as tall as the box, and the sentence keeps to its left.
+   On phones the balloon goes up in the right corner and the sentence flows round it */
+.opening .big{font-size:clamp(22px,3.8cqi,36px);line-height:1.14;letter-spacing:-.024em;max-width:none;margin:0;padding-right:calc(27% + clamp(16px,2.4cqi,32px))}
+.opening .obal{position:absolute;right:clamp(18px,2.6cqi,36px);top:clamp(12px,1.6cqi,22px);width:27%;height:calc(100% - 2 * clamp(12px,1.6cqi,22px));object-fit:contain;object-position:center}
+@container (max-width:599px){.opening .big{padding-right:0}.opening .obal{position:static;float:right;width:34%;height:auto;margin:4px 0 8px 14px}}
 .opening .sub{margin:clamp(16px,2vw,26px) 0 0;max-width:46em}
 .cell{position:relative;display:block;height:calc((100cqw - 2*var(--gut))/3*.75);border:var(--frame);background:#fff;overflow:hidden;color:#000;text-decoration:none;animation:ink .45s cubic-bezier(.2,.7,.2,1) both}
 .cell:nth-child(3){animation-delay:.06s}.cell:nth-child(4){animation-delay:.12s}.cell:nth-child(5){animation-delay:.18s}.cell:nth-child(6){animation-delay:.24s}

@@ -25,7 +25,7 @@ h1,h2,h3,h4{font-weight:400;margin:0;text-wrap:balance}
 p{margin:0 0 1em}
 a{color:inherit;text-decoration-line:underline;text-decoration-color:var(--line);text-decoration-thickness:1px;text-underline-offset:4px}
 a:hover{text-decoration-color:currentColor}
-:is(p,li,dd,h3) a:hover,.label .more a:hover,.prow .h2 a:hover,.prow:has(.thumb:hover) .h2 a{background:var(--wash);color:#000;text-decoration-color:#000;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+:is(p,li,dd,h3,.ev h2) a:hover,.label .more a:hover,.prow .h2 a:hover,.prow:has(.thumb:hover) .h2 a{background:var(--wash);color:#000;text-decoration-color:#000;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 ::selection{background:var(--spot);color:#000}
 :focus-visible{outline:2px solid var(--ink);outline-offset:4px}
 em,i{font-style:italic}
@@ -69,10 +69,10 @@ b,strong{font-weight:700}
 .opening{position:relative;container-type:inline-size;grid-column:1/-1;background:var(--spot);color:#000;border:var(--frame);padding:clamp(14px,1.6vw,22px) clamp(22px,3.2vw,44px)}
 /* the opening sentence scales with its box (cqi); the balloon sits on the right, as tall as the box, and the sentence keeps to its left.
    On phones the balloon goes up in the right corner and the sentence flows round it */
-.opening{display:grid;grid-template-columns:minmax(0,1fr) 25%;column-gap:clamp(20px,3cqi,40px);align-items:center}
+.opening{display:grid;grid-template-columns:minmax(0,1fr) 20%;column-gap:clamp(20px,3cqi,40px);align-items:center}
 .opening .big{grid-column:1;grid-row:1;font-size:clamp(21px,3.7cqi,34px);line-height:1.16;letter-spacing:-.02em;max-width:none;margin:0;text-wrap:pretty}
-.opening .obal{grid-column:2;grid-row:1;width:100%;height:auto;display:block}
-@container (max-width:599px){.opening{display:block}.opening .obal{float:right;width:34%;margin:4px 0 8px 14px}}
+.opening .obal{grid-column:2;grid-row:1;width:100%;height:auto;display:block;margin:clamp(22px,3.8cqi,46px) 0;transform:translateX(clamp(12px,2.4cqi,28px))}
+@container (max-width:599px){.opening{display:block}.opening .big{font-size:18px;line-height:1.2}.opening .obal{float:right;width:34%;margin:4px 0 8px 14px;transform:none}}
 .opening .sub{margin:clamp(16px,2vw,26px) 0 0;max-width:46em}
 .cell{position:relative;display:block;height:calc((100cqw - 2*var(--gut))/3*.75);border:var(--frame);background:#fff;overflow:hidden;color:#000;text-decoration:none;animation:ink .45s cubic-bezier(.2,.7,.2,1) both}
 .cell:nth-child(3){animation-delay:.06s}.cell:nth-child(4){animation-delay:.12s}.cell:nth-child(5){animation-delay:.18s}.cell:nth-child(6){animation-delay:.24s}
@@ -385,6 +385,8 @@ a.mail{white-space:nowrap}
 .ev{border-top:1px solid var(--hair);padding:16px 0 22px}
 .events>.ev:first-child{border-top:0;padding-top:0}
 .ev .when{font-size:14px;color:var(--mute);margin:0 0 6px}
-.ev h3{font-size:20px;line-height:1.25;letter-spacing:-.01em;margin:0 0 8px;max-width:36em}
+.ev :is(h2,h3){font-size:20px;line-height:1.25;letter-spacing:-.01em;margin:0 0 8px;max-width:36em}
 .ev p{font-size:15px;line-height:1.5;margin:0 0 6px;max-width:44em}
 /* the opening caption leads to About; like the panel captions, it turns white under the pointer */
+/* the disclaimer the EU asks for, under the logos of Signs of the Times */
+.disc{margin:10px 0 0;font-size:12px;line-height:1.45;color:var(--mute);max-width:none}

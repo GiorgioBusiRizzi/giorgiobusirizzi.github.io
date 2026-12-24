@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://giorgiobusirizzi.github.io/sitemap.xml
